@@ -111,6 +111,26 @@ body.icons-ready .material-symbols-outlined{visibility:visible}
 .org-subwrap::before{content:"";position:absolute;top:0;left:25%;right:25%;height:1px;background:var(--line)}
 .org-card.sub{border-top:3px solid var(--primary-mid);padding:11px 13px}
 .org-card.sub::before{content:"";position:absolute;top:-20px;left:50%;width:1px;height:20px;background:var(--line)}
+a.org-card{text-decoration:none;color:inherit;cursor:pointer}
+.org-card.parent{border-top:4px solid var(--gold);max-width:620px;width:100%;margin:10px auto 0}
+.card-go{margin-top:auto;padding-top:10px;color:var(--primary);font-weight:800;font-size:10.5px}
+.card-go.sm{font-size:9.5px;padding-top:8px}
+.team-row{display:flex;flex-wrap:wrap;gap:4px}
+.team-row span{font-size:9px;font-weight:800;color:#6e5000;background:var(--amber-soft);border-radius:999px;padding:3px 8px;line-height:1.2}
+.wf-wrap{display:flex;flex-direction:column;max-width:100%}
+.wf-inner{display:flex;flex-direction:column;width:fit-content;max-width:100%}
+.wf-loop{display:block;margin-top:5px;padding:0 12px 0 8px}
+.wf-loop i{display:block;height:9px;border:1.5px solid var(--gold);border-top:0;border-radius:0 0 8px 8px;position:relative}
+.wf-loop i::before{content:"";position:absolute;left:-4px;top:-5px;border-bottom:7px solid var(--gold);border-left:4px solid transparent;border-right:4px solid transparent}
+.wf-loop i::after{content:"";position:absolute;right:-1px;top:-5px;width:1.5px;height:5px;background:var(--gold)}
+.wf-loop-lab{display:block;font-style:normal;font-size:8px;font-weight:800;color:#8a6414;letter-spacing:.04em;margin-top:4px}
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dept-c{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 13px;box-shadow:var(--shadow)}
+.dept-c .material-symbols-outlined{font-size:19px;color:var(--violet)}
+.dept-c b{display:block;font:800 13px/1.2 Manrope,Inter,sans-serif;color:var(--ink);margin-top:6px}
+.dept-c p{margin:5px 0 7px;font-size:10.5px;line-height:1.5;color:var(--text)}
+.dept-c small{display:inline-block;font-size:9px;font-weight:800;color:var(--violet);background:var(--violet-soft);border-radius:6px;padding:3px 8px}
+@media(max-width:860px){.dept-grid{grid-template-columns:1fr}}
 .pf-row{display:flex;align-items:center;gap:5px;margin-top:5px}
 .pf{width:12px;height:12px;border:1.5px solid var(--primary);border-radius:3px;flex:none;background:var(--primary-soft)}
 .pf-note{font-size:10px;color:var(--muted);margin-left:5px}
@@ -605,6 +625,11 @@ body.icons-ready .material-symbols-outlined{visibility:visible}
 .ai-cta::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg)}
 .ai-cta:hover{box-shadow:0 0 28px rgba(34,211,238,.7)}
 .ai-star{font-size:13px;color:#7de3f4}
+.ai-cta{border-radius:11px;border:1.5px solid rgba(125,227,244,.7);box-shadow:0 3px 0 rgba(3,37,48,.6),0 6px 16px rgba(34,211,238,.35)}
+.ai-cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 rgba(3,37,48,.6),0 10px 24px rgba(34,211,238,.5)}
+.ai-cta:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(3,37,48,.6),0 3px 10px rgba(34,211,238,.35)}
+.ai-cta-arr{font:800 13px/1 Inter,sans-serif;transition:transform .15s}
+.ai-cta:hover .ai-cta-arr{transform:translateX(3px)}
 @media (prefers-reduced-motion:no-preference){
   .ai-cta{animation:aiGlow 2.8s ease-in-out infinite}
   .ai-cta::after{animation:aiSheen 2.8s ease-in-out infinite}
@@ -1179,6 +1204,108 @@ body.icons-ready .material-symbols-outlined{visibility:visible}
   .sysd-l.bi::after{content:"⇅";position:static;border:0;color:#7d8d94;font:800 12px/1 Inter,sans-serif}
   .sysd-l i{position:static;transform:none;width:auto;white-space:normal}
 }
+
+/* ---------- umbrella — the stack tower (blueprint canvas) ---------- */
+.twr-canvas{position:relative;border:1px solid #c6d6dc;border-radius:13px;padding:16px;
+  background:#f1f6f8;background-image:linear-gradient(rgba(11,93,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,93,116,.07) 1px,transparent 1px);background-size:22px 22px}
+.twr{position:relative;display:grid;gap:0}
+.twr-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.twr-band{position:relative;display:grid;grid-template-columns:128px 1fr;gap:15px;align-items:start;
+  border:1px solid #c9d9df;border-radius:12px;background:rgba(255,255,255,.92);padding:14px 15px}
+.twr-side em{display:inline-block;font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal;
+  letter-spacing:.1em;color:#fff;background:var(--primary);border-radius:5px;padding:5px 8px}
+.twr-side b{display:block;font:800 12.5px/1.3 Manrope,Inter,sans-serif;color:var(--primary);margin:7px 0 4px}
+.twr-side small{display:block;font-size:9px;line-height:1.5;color:var(--muted)}
+.twr-join{display:grid;justify-items:center;padding:5px 0}
+.twr-join i{width:2px;height:12px;background:#8fa9b2;position:relative}
+.twr-join i::after{content:"";position:absolute;left:-3px;bottom:-1px;border-top:5px solid #8fa9b2;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+.twr-join span{font:800 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:#5f7780;margin:3px 0}
+.twr-node{cursor:pointer;transition:opacity .18s,box-shadow .18s,transform .18s}
+.twr-node:hover{transform:translateY(-1px)}
+.twr.hasSel .twr-node{opacity:.16}
+.twr.hasSel .twr-node.lit{opacity:1}
+.twr-node.selN{box-shadow:0 0 0 2px var(--primary),0 10px 22px rgba(0,67,84,.2)!important}
+.twr-bl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.twr-blc{--c:var(--primary);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;background:#fff;padding:10px 11px}
+.twr-blc.rc{--c:var(--gold)}.twr-blc.sfh{--c:#0b5d74}.twr-blc.com{--c:#6957a5}.twr-blc.flip{--c:#168362}
+.twr-blc b{display:block;font:800 12px/1.25 Manrope,Inter,sans-serif;color:var(--ink)}
+.twr-blc small{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.twr-wf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.twr-wfc{border:1px dashed #b9cbd2;border-radius:9px;padding:9px 10px;background:#fdfefe}
+.twr-wfc .wf-chain span{font-size:8.5px;padding:2.5px 6px}
+.twr-wfc>i{display:block;font-style:normal;font:800 8px/1 Inter,sans-serif;letter-spacing:.1em;margin-bottom:7px}
+.twr-wfc.rc>i{color:#8a6414}.twr-wfc.sfh>i{color:#0b5d74}.twr-wfc.com>i{color:#6957a5}.twr-wfc.flip>i{color:#168362}
+.lego{position:relative;border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px 11px 9px;box-shadow:var(--shadow)}
+.lego::before{content:"";position:absolute;top:4px;left:10px;right:10px;height:5px;
+  background-image:radial-gradient(circle 2.6px at 8px 2.6px,rgba(0,67,84,.16) 2.6px,transparent 3px);background-size:16px 5px;background-repeat:repeat-x}
+.twr-teams{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.twr-tm b{display:flex;align-items:center;gap:6px;font:800 10.5px/1.25 Manrope,Inter,sans-serif;color:var(--ink);margin-bottom:6px}
+.twr-tm b .material-symbols-outlined{font-size:14px;color:var(--primary)}
+.twr-dots{display:flex;gap:4px;flex-wrap:wrap}
+.twr-dots u,.twr-leg u{text-decoration:none;font:800 7.5px/1 Inter,sans-serif;border-radius:4px;padding:3px 5px;color:#fff}
+.twr-dots u.rc,.twr-leg u.rc{background:var(--gold)}.twr-dots u.sfh,.twr-leg u.sfh{background:#0b5d74}
+.twr-dots u.com,.twr-leg u.com{background:#6957a5}.twr-dots u.flip,.twr-leg u.flip{background:#168362}
+.twr-leg{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.twr-leg i{font-style:normal;display:flex;align-items:center;gap:5px;font:700 8.5px/1 Inter,sans-serif;color:var(--muted)}
+.twr-ag-lab{font:800 9px/1 Inter,sans-serif;letter-spacing:.13em;color:#0b7f97;margin:2px 0 8px;display:flex;align-items:center;gap:8px}
+.twr-ag-lab::after{content:"";flex:1;height:1px;background:#d5e2e7}
+.twr-ag-lab.v{color:#6957a5;margin-top:14px}
+.twr-gen{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.twr-ag{border-radius:9px}
+.twr-ag.g{border:1.5px solid rgba(14,156,184,.4);background:linear-gradient(180deg,#f2fbfd,#fff);padding:15px 12px 11px}
+.twr-ag.g::before{background-image:radial-gradient(circle 2.6px at 8px 2.6px,rgba(14,156,184,.3) 2.6px,transparent 3px)}
+.twr-ag .bot{width:24px;height:21px}
+.twr-ag b{display:block;font:800 11px/1.25 Manrope,Inter,sans-serif;color:var(--ink);margin:5px 0 4px}
+.twr-ag p{margin:0 0 4px;font-size:8.5px;line-height:1.5;color:var(--text)}
+.twr-ag .io{display:block;font:600 8px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#0b5d74;background:#f0fafc;border:1px solid rgba(14,156,184,.25);border-radius:5px;padding:4px 6px;margin-bottom:5px}
+.twr-ag small{display:block;font-size:7.5px;font-weight:800;letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
+.twr-vwrap{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.twr-vgrp{border:1px dashed #c3b3e6;border-radius:10px;background:rgba(240,236,251,.55);padding:8px;min-width:0}
+.twr-vgrp>b{display:block;font:800 9px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6957a5;margin:0 2px 7px}
+.twr-vgrp .twr-ag{margin-bottom:7px}
+.twr-vgrp .twr-ag:last-child{margin-bottom:0}
+.twr-ag.v{border:1px solid rgba(105,87,165,.4);background:#fff;padding:12px 9px 8px}
+.twr-ag.v::before{background-image:radial-gradient(circle 2.2px at 7px 2.2px,rgba(105,87,165,.3) 2.2px,transparent 2.6px);background-size:14px 5px;top:3px}
+.twr-ag.v .bot{width:19px;height:17px}
+.twr-ag.v b{font-size:9.5px;margin:4px 0 3px}
+.twr-ag.v p{font-size:8px;margin-bottom:3px}
+.twr-ag.v .io{font-size:7.5px;padding:3px 5px;margin-bottom:0;color:#5b4a96;background:#f5f1fc;border-color:rgba(105,87,165,.3)}
+.twr-data{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.twr-db{border:1px solid rgba(22,131,98,.4);border-radius:10px;background:#f5fbf8;padding:10px 11px;min-width:0}
+.twr-db>b{display:flex;align-items:center;gap:6px;font:800 10.5px/1.25 Manrope,Inter,sans-serif;color:#0d5a43;margin-bottom:7px}
+.twr-db>b .material-symbols-outlined{font-size:14px;color:#168362}
+.twr-db em{display:inline-block;font-style:normal;border:1px solid rgba(22,131,98,.3);background:#fff;color:#2c6b56;
+  border-radius:5px;padding:3px 7px;font:700 8.5px/1.4 Inter,sans-serif;margin:0 3px 4px 0}
+.twr-hint{margin-top:12px;text-align:center;font:700 9.5px/1.5 Inter,sans-serif;color:#5f7780}
+.twr-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.twr-btn{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font:700 11px/1 Inter,sans-serif;padding:8px 12px;cursor:pointer}
+.twr-btn:hover{border-color:var(--primary);color:var(--primary)}
+.twr-btn.go{background:var(--primary);border-color:var(--primary);color:#fff}
+.twr-btn.go:hover{background:var(--primary-mid)}
+.twr-btn.big{font-size:12px;padding:10px 16px;box-shadow:0 4px 12px rgba(0,67,84,.25)}
+.twr-btn.warn:hover{border-color:var(--red);color:var(--red)}
+.twr-sel{margin-left:auto;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font:700 11px/1 Inter,sans-serif;padding:8px 10px;max-width:280px}
+.twr-editing [data-path]{outline:1.5px dashed rgba(0,67,84,.4);outline-offset:1px;border-radius:4px;cursor:text;min-width:14px}
+.twr-editing [data-path]:focus{outline:1.5px solid var(--primary);background:#fffdf2}
+.twr-editing .twr-node{cursor:default}
+.twr-editing .twr-node:hover{transform:none}
+.twr-del{display:none;font-style:normal;cursor:pointer;color:var(--red);font:800 10px/1 Inter,sans-serif;margin-left:4px}
+.twr-editing .twr-del{display:inline}
+.twr-ag .twr-del{position:absolute;top:6px;right:8px;font-size:12px;z-index:2}
+.twr-add{display:none;border:1.5px dashed var(--line);border-radius:7px;background:rgba(255,255,255,.7);color:var(--muted);font:700 9px/1 Inter,sans-serif;padding:6px 9px;cursor:pointer;margin-top:7px}
+.twr-add:hover{border-color:var(--primary);color:var(--primary)}
+.twr-editing .twr-add{display:inline-block}
+.twr-add.card{align-self:stretch;min-height:60px}
+@media(max-width:1080px){.twr-teams,.twr-gen,.twr-vwrap{grid-template-columns:repeat(2,1fr)}.twr-data{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .twr-band{grid-template-columns:1fr;gap:10px}
+  .twr-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .twr-side b{margin:0}
+  .twr-side small{flex-basis:100%}
+  .twr-bl,.twr-wf{grid-template-columns:1fr 1fr}
+  .twr-svg{display:none}
+}
+@media(max-width:600px){.twr-bl,.twr-wf,.twr-teams,.twr-gen,.twr-vwrap,.twr-data{grid-template-columns:1fr}}
 @media(max-width:1180px){.ai-cmp{grid-template-columns:1fr}.ai-vs-col{padding:10px 0}}
 @media(max-width:860px){
   .ai-orbit{display:none}
@@ -1499,7 +1626,7 @@ body.icons-ready .material-symbols-outlined{visibility:visible}
     <a href="#/projects" data-nav="projects"><span class="material-symbols-outlined">account_tree</span><span>Projects</span></a>
     <a href="#/people" data-nav="people"><span class="material-symbols-outlined">groups</span><span>People</span></a>
   </nav>
-  <a class="ai-cta" href="#/ai"><span class="ai-star">✦</span><span class="ai-cta-txt">AI Native Builder Company</span><span class="ai-cta-short">AI</span></a>
+  <a class="ai-cta" href="#/ai"><span class="ai-star">✦</span><span class="ai-cta-txt">AI Native Builder Company</span><span class="ai-cta-short">AI</span><span class="ai-cta-arr" aria-hidden="true">→</span></a>
 </header>
 <main class="content" id="content"></main>
 <footer class="footer"><span>AlphaX Group · Internal structure demo · July 2026</span><span>Counts and portfolio names are sample placeholders</span></footer>
@@ -1515,7 +1642,8 @@ const HEAVY = [
    money:'Build & sell — equity and construction debt in, sale proceeds out; capital recycles on every exit.',
    mm:'Build &amp; sell — capital recycles on every exit',
    intro:'Develops new single-family homes and communities for sale.',
-   wf:['Fund raise','Acquisition','Permit & construction','Exit'],
+   wf:['Acquisition','Permit & construction','Sale'], loop:true, href:'#/projects/al', go:'AL Homes projects',
+   team:['Acquisition','TC & Loan','Forward Planning','Design & Permitting','Construction','Marketing & Sales','Investment & Accounting'],
    lines:[
      {shape:'house', name:'SFH Projects', sub:'Single-family new builds', note:'portfolio · 2 sample projects'},
      {shape:'land', name:'Community Projects', sub:'Land + community development', note:'portfolio · 2 sample projects'}
@@ -1533,7 +1661,8 @@ const HEAVY = [
    money:'Build & sell (short cycle) — bridge debt + renovation in, resale out.',
    mm:'Short-cycle build &amp; sell on bridge debt',
    intro:'Buys under-priced homes, renovates, resells at a premium.',
-   wf:['Fund raise','Acquisition','Renovation','Resale'],
+   wf:['Acquisition','Renovation','Sale'], loop:true, href:'#/projects/alera', go:'Alera projects',
+   team:['Acquisition','TC & Loan','Construction','Marketing & Sales','Investment & Accounting'],
    lines:[
      {shape:'house', name:'Flip portfolio', sub:'Buy → renovate → resell', note:'portfolio · 3 sample flips'}
    ],
@@ -1549,7 +1678,8 @@ const HEAVY = [
    money:'Rental hold — capital stays in the asset; return is monthly cashflow plus appreciation at refi or sale.',
    mm:'Capital stays in — monthly rent + appreciation',
    intro:'Buys and holds income property; earns rent while values compound.',
-   wf:['Capital in','Acquisition','Lease & manage','Hold / refi'],
+   wf:['Capital in','Acquisition','Entitlement','Lease & manage','Hold / refi'], href:'#/assets', go:'Asset book',
+   team:['Acquisition','TC & Loan','Forward Planning','Investment & Accounting'],
    lines:[
      {shape:'building', name:'Rental portfolio', sub:'Units held on the books', note:'portfolio · 3 sample holdings'}
    ],
@@ -1564,25 +1694,25 @@ const HEAVY = [
 const SERVICES = [
   {key:'apex', name:'Apex', chip:'P3', icon:'other_houses', tag:'ADU design & build',
    intro:'Designs and builds ADUs for homeowners and group projects.',
-   wf:['Lead','Design','Permit','Build','Handover']},
+   wf:['Lead','Design','Permit','Build','Handover'], team:['Apex crew','Design & Permitting','Construction']},
   {key:'ratedna', name:'RateDNA', chip:'P4', icon:'account_balance', tag:'Private lending & mortgage',
    intro:'Originates private loans and mortgages — in-group and outside borrowers.',
-   wf:['Underwrite','Fund','Service','Payoff']},
+   wf:['Underwrite','Fund','Service','Payoff'], team:['RateDNA desk','TC & Loan']},
   {key:'axis', name:'Axis', chip:'P5', icon:'real_estate_agent', tag:'Residential realty — buy & sell',
    intro:'Brokerage for buying and selling residential property.',
-   wf:['List / match','Offer','Escrow','Close']},
+   wf:['List / match','Offer','Escrow','Close'], team:['Axis agents','Marketing & Sales']},
   {key:'aspire', name:'Aspire', chip:'Service', icon:'school', tag:'Brokerage & agent training',
    intro:'Recruits and trains agents; runs the in-network agent pipeline.',
-   wf:['Recruit','Train','License','Close deals']},
+   wf:['Recruit','Train','License','Close deals'], team:['Aspire trainers']},
   {key:'ayla', name:'Ayla', chip:'Service', icon:'chair', tag:'Furniture · interior design & staging',
    intro:'Sells furniture; interior design and staging for builds, flips and listings.',
-   wf:['Consult','Design','Furnish & stage','Sell-ready']},
+   wf:['Consult','Design','Furnish & stage','Sell-ready'], team:['Ayla studio','Marketing & Sales']},
   {key:'kassa', name:'Kassa', chip:'Service', icon:'countertops', tag:'Cabinets & countertops supply',
    intro:'Supplies cabinets, countertops and finish materials to projects.',
-   wf:['Order','Fabricate','Deliver','Install']},
+   wf:['Order','Fabricate','Deliver','Install'], team:['Kassa shop','Construction']},
   {key:'hearth', name:'Hearth & Table', chip:'Service', icon:'restaurant', tag:'Restaurant brand',
    intro:'Owns and operates a consumer restaurant brand.',
-   wf:['Source','Kitchen','Table','Repeat']}
+   wf:['Source','Kitchen','Table','Repeat'], team:['Restaurant crew']}
 ];
 
 const ANGLES = [
@@ -1607,7 +1737,7 @@ const STAGES = [
   {key:'acquire', code:'02', title:'Acquire', owner:'Acquisition', note:'Score · diligence · IC',
    focus:'Select projects whose risk-adjusted return fits the approved capital envelope.',
    actions:['Deal scoring','Due diligence','Investment committee gate'], depts:['acquisition','tc-loan']},
-  {key:'permit', code:'03', title:'Permit', owner:'Development + Design', note:'Rights · design · approval',
+  {key:'permit', code:'03', title:'Permit', owner:'Forward Planning + Design', note:'Rights · design · approval',
    focus:'Convert land and strategy into approved buildable rights while protecting the critical path.',
    actions:['Design packages','Permit review rounds','Conditions & approvals'], depts:['development','permitting']},
   {key:'build', code:'04', title:'Build', owner:'Construction', note:'Procure · execute · verify',
@@ -1630,7 +1760,7 @@ const DEPARTMENTS = [
    components:['Under contract','Due diligence docs','Escrow & title','Closing','Lender quotes','Underwriting','Funding','Refinance'],
    stakeholders:['Lender','Title / Escrow','Insurance'],
    money:'Loan in · debt service out', dir:''},
-  {key:'development', icon:'apartment', title:'Development', owner:'Development PM', phase:'MANAGE',
+  {key:'development', icon:'apartment', title:'Forward Planning', owner:'Forward Planning PM', phase:'MANAGE',
    components:['Acquisition & DD','Entitlement','Permit','Utility','Pre-construction','DRE'],
    stakeholders:['City','Consultant','Inspector'],
    money:'Entitlement + fee outflow', dir:'out'},
@@ -1659,8 +1789,8 @@ const ITREE = [
    roles:['Acquisition Lead','Acquisition PM','Deal Analyst']},
   {icon:'account_balance', name:'TC & Loan', note:'Escrow · title · funding',
    roles:['TC / Loan PM','Transaction Coordinator']},
-  {icon:'apartment', name:'Development', note:'Entitlement · pre-construction',
-   roles:['Development Lead','Development PM']},
+  {icon:'apartment', name:'Forward Planning', note:'Entitlement · pre-construction',
+   roles:['Forward Planning Lead','Forward Planning PM']},
   {icon:'architecture', name:'Design & Permitting', note:'Design packages · permits',
    roles:['Permit Lead','Permit PM','Design Team']},
   {icon:'construction', name:'Construction & Customer Care', note:'Build · QC · warranty',
@@ -1680,8 +1810,8 @@ const EXTERNAL = [
   {icon:'swap_horiz', name:'Wholesaler', desc:'Feeds off-market land and teardown deal flow.', cos:['Acquisition']},
   {icon:'local_shipping', name:'Vendor', desc:'Subs, suppliers, materials and services into every project.', cos:['Construction','Kassa','Ayla']},
   {icon:'handshake', name:'Partner', desc:'JV, lender, title, escrow and brand partners.', cos:['TC & Loan','RateDNA']},
-  {icon:'psychology', name:'Consultant', desc:'Design, engineering, legal and tax specialists.', cos:['Development','Permitting']},
-  {icon:'gavel', name:'Government Relations', gov:true, desc:'City, county and agency relationships — permits, approvals, public land.', cos:['Development','Permitting']}
+  {icon:'psychology', name:'Consultant', desc:'Design, engineering, legal and tax specialists.', cos:['Forward Planning','Permitting']},
+  {icon:'gavel', name:'Government Relations', gov:true, desc:'City, county and agency relationships — permits, approvals, public land.', cos:['Forward Planning','Permitting']}
 ];
 
 /* =============== shared bits =============== */
@@ -1739,46 +1869,367 @@ function pfBadge(shape,note){
   return `<span class="pf-anim">${ic}${ic}${ic}<span class="pf-note">${note}</span></span>`;
 }
 
+/* --- umbrella: the five-layer stack, wired --- */
+const TWR_BL=[
+ {k:'rc', name:'AlphaX Re Capital', sub:'Capital & shared services', wf:['Fund raise','Allocate','Returns ↺']},
+ {k:'sfh', name:'AL Homes · SFH', sub:'Ground-up single family', wf:['Acquire','Permit','Build','Sale ↺']},
+ {k:'com', name:'AL Homes · Community', sub:'Land & community development', wf:['Acquire','Entitle','Horizontal','Vertical phases','Sale ↺']},
+ {k:'flip', name:'Alera', sub:'Fix & flip', wf:['Acquire','Renovate','Sale ↺']}
+];
+const TWR_TEAMS=[
+ {k:'acq', ic:'travel_explore', n:'Acquisition', bls:['sfh','com','flip']},
+ {k:'tc', ic:'account_balance', n:'TC & Loan', bls:['sfh','com','flip']},
+ {k:'fp', ic:'apartment', n:'Forward Planning', bls:['sfh','com']},
+ {k:'dp', ic:'architecture', n:'Design & Permitting', bls:['sfh','com','flip']},
+ {k:'con', ic:'construction', n:'Construction', bls:['sfh','com','flip']},
+ {k:'ms', ic:'sell', n:'Marketing & Sales', bls:['sfh','com','flip']},
+ {k:'inv', ic:'monitoring', n:'Investment & Accounting', bls:['rc','sfh','com','flip']},
+ {k:'fund', ic:'savings', n:'Fund', bls:['rc']},
+ {k:'legal', ic:'gavel', n:'Legal', bls:['rc','sfh','com','flip']},
+ {k:'hr', ic:'diversity_3', n:'HR', bls:['rc','sfh','com','flip']},
+ {k:'pm', ic:'hub', n:'Platform · PM Hub', bls:['rc','sfh','com','flip']}
+];
+const TWR_GEN=[
+ {id:'g1', n:'Document Agent', teams:['tc','acq','dp','con','legal','fund'],
+  p:'Chases, collects, files and versions every document.', io:'checklist + inbox → filed docs · missing list'},
+ {id:'g2', n:'Outreach & Nurture Agent', teams:['acq','ms','con','tc'],
+  p:'Runs SMS / email cadences until a human takes the thread.', io:'contact + playbook → warm replies, routed'},
+ {id:'g3', n:'Scoring & Match Engine', teams:['acq','tc','con','ms'],
+  p:'One yardstick — ranks deals, lenders, subs and leads.', io:'candidates + criteria → ranked shortlist'},
+ {id:'g4', n:'Pro Forma Engine', teams:['acq','inv','fund','pm'],
+  p:'The money math for every deal and entity.', io:'cost · schedule · exit → margin · IRR · forecast'},
+ {id:'g5', n:'Package & Report Assembler', teams:['tc','dp','ms','inv','pm'],
+  p:'Builds permit, closing, sales and investor packages.', io:'record + docs → submission-ready package'},
+ {id:'g6', n:'Tracker & Notification Agent', teams:['acq','tc','fp','dp','con','ms','inv','pm'],
+  p:'Watches every date; finishing one task fires the next.', io:'dates + status → alerts · next task'},
+ {id:'g7', n:'Data Sync Bridge', teams:['con','inv','ms','pm'],
+  p:'Keeps Procore, Sage, Lark, Dropbox and CRM in step with the hub.', io:'system events → synced records, both ways'},
+ {id:'g8', n:'Zoning & Code Research Agent', teams:['acq','fp','dp'],
+  p:'Reads parcel, zoning and code before people do.', io:'parcel + plans → constraints · compliance flags'}
+];
+const TWR_VERT=[
+ {t:'acq', list:[
+  {id:'v1', n:'Deal Sourcing Agent', p:'Reads every feed, filters to the buy box.', io:'feeds → deal records'},
+  {id:'v2', n:'Comps Agent', p:'Comparables ranked with confidence.', io:'listings → comp set'},
+  {id:'v3', n:'Due Diligence Agent', p:'Title, liens, easements, access risk.', io:'records → risk flags'},
+  {id:'v4', n:'Strategy & Feasibility Agent', p:'Exit paths per parcel.', io:'deal → scenarios'},
+  {id:'v5', n:'Preliminary Underwriting Agent', p:'First-pass underwrite on every deal.', io:'model → underwrite sheet'},
+  {id:'v6', n:'Market Analysis Loop', p:'What sold re-weights what we chase.', io:'sold results → re-weighted scoring'}]},
+ {t:'tc', list:[
+  {id:'v7', n:'Contract & Disclosure Review Agent', p:'Reads the contract before anyone signs.', io:'docs → summary + red flags'}]},
+ {t:'fp', list:[
+  {id:'v8', n:'Entitlement Tracker Agent', p:'Every approval, tracked to the day.', io:'applications → status + next step'},
+  {id:'v9', n:'Consultant Coordination Agent', p:'Outside consultants aligned to milestones.', io:'milestones → aligned deliverables'},
+  {id:'v10', n:'Pre-con Schedule Engine', p:'Pre-construction critical path.', io:'milestones → schedule'}]},
+ {t:'dp', list:[
+  {id:'v11', n:'Permit Tracking Agent', p:'Watches plan-check status at the city.', io:'city portals → live status'},
+  {id:'v12', n:'Comment Response Drafter', p:'Drafts replies to city comments.', io:'city comments → draft responses'},
+  {id:'v13', n:'Code Compliance Checker', p:'Checks drawing sets against code.', io:'drawings → compliance flags'}]},
+ {t:'con', list:[
+  {id:'v14', n:'Schedule & Critical-Path Engine', p:'The build schedule, kept live.', io:'tasks → critical path'},
+  {id:'v15', n:'Sub Dispatch & Inspection Agent', p:'Dispatches subs, books inspections.', io:'schedule → confirmed crews · slots'}]},
+ {t:'ms', list:[
+  {id:'v16', n:'Demand & Content Agent', p:'Always-on campaigns, every channel.', io:'calendar + budget → campaigns · leads'},
+  {id:'v17', n:'Listing Operation Feed Agent', p:'Sales package from the project record.', io:'PM data → listing + documents'}]},
+ {t:'inv', list:[
+  {id:'v18', n:'Journal & Reconciliation Agent', p:'Books every dollar, reconciles nightly.', io:'transactions → clean books · variances'},
+  {id:'v19', n:'Investor Report Generator', p:'Investor packs from live books.', io:'books → investor report'}]},
+ {t:'pm', list:[
+  {id:'v20', n:'Lark Chat AI Reporter', p:'Chat history becomes a project report.', io:'chat history → summarized report'}]}
+];
+const TWR_DATA=[
+ {k:'market', ic:'public', n:'Market & property data', teams:['acq','fp','dp','ms'],
+  items:['Listings & coming-soon','Off-market & wholesaler feeds','Ownership · liens · equity','Comps & supply-demand','Zoning & code constraints']},
+ {k:'deal', ic:'handshake', n:'Deals & transactions', teams:['acq','tc','ms','legal'],
+  items:['Deal records & scores','Purchase contracts','Escrow · title · insurance docs','Contingency deadlines','Offers · outcomes · writebacks']},
+ {k:'docs', ic:'folder_open', n:'Documents & files', teams:['fp','dp','pm','tc'],
+  items:['Drawing sets & versions','Permit packages','Consultant deliverables','Document index & versions']},
+ {k:'appr', ic:'fact_check', n:'Approvals & compliance', teams:['fp','dp','con','legal'],
+  items:['Entitlement apps & status','Plan-check status','City comments & responses','Inspection results','Entities · titles · insurance']},
+ {k:'ops', ic:'event_note', n:'Tasks & schedule', teams:['pm','con','fp'],
+  items:['Project records — task · owner · date','Phase tasks CM 1–9 · QC 10–11','Pre-con schedules','Notifications & reports','Chat summaries']},
+ {k:'people', ic:'groups', n:'People & relationships', teams:['acq','ms','con','hr'],
+  items:['Seller contacts & threads','Lead records & every touch','Subcontracts & vendor bench','Contractor scorecards','Campaign & channel performance','Org · comp · payroll']},
+ {k:'money', ic:'payments', n:'Money & finance', teams:['tc','con','inv','fund'],
+  items:['Lender quotes & terms','Loan files & funding records','Invoices & stage payments','Ledger & journal entries','Cashflow & budget actuals','Forecast financial statements','Investor records & K-1s','Capital accounts & distributions']}
+];
+const TWR_FACTORY={bl:TWR_BL,teams:TWR_TEAMS,gen:TWR_GEN,vert:TWR_VERT,data:TWR_DATA};
+const TWR_CUR_KEY='alphax_twr_current_v2', TWR_VER_KEY='alphax_twr_versions_v2';
+let TWRD=null, twrEditMode=false;
+const twrCopy=o=>JSON.parse(JSON.stringify(o));
+function twrLoad(){try{const r=localStorage.getItem(TWR_CUR_KEY);if(r)return JSON.parse(r);}catch(e){}return twrCopy(TWR_FACTORY);}
+function twrPersist(){try{localStorage.setItem(TWR_CUR_KEY,JSON.stringify(TWRD));}catch(e){}}
+function twrVersions(){try{return JSON.parse(localStorage.getItem(TWR_VER_KEY))||[];}catch(e){return[];}}
+function twrSaveVersions(v){try{localStorage.setItem(TWR_VER_KEY,JSON.stringify(v.slice(0,20)));}catch(e){}}
+const twrUid=()=>'u'+Math.random().toString(36).slice(2,8);
+const twrEsc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function twrAgCard(a,cls,path,extra){
+  return `<div class="lego twr-ag ${cls} twr-node" data-node="ag:${a.id}">
+    <i class="twr-del" data-del="${path}" title="Delete agent">×</i>
+    ${BOT}<b data-path="${path}.n">${twrEsc(a.n)}</b><p data-path="${path}.p">${twrEsc(a.p)}</p>
+    <span class="io" data-path="${path}.io">${twrEsc(a.io)}</span>${extra||''}</div>`;
+}
+function towerHTML(){
+  TWRD=TWRD||twrLoad();
+  const tmName=k=>TWRD.teams.find(t=>t.k===k)?.n||k;
+  const vers=twrVersions();
+  return `
+  <div class="section rise" id="twrSec"><div class="section-head"><h2>The stack — five layers, one machine</h2><span class="pill">BLUEPRINT · CLICK ANY BLOCK TO TRACE WHO SUPPORTS WHOM</span><p>Teams, agents and data are shared lego blocks — same function, one block, reused by every business line above it.</p></div>
+  <div class="section-body">
+  <div class="twr-bar">
+    <button class="twr-btn go big" id="twrEdit">✎ Edit layers — click any text to change it</button>
+    <button class="twr-btn go" id="twrSave" hidden>Save version</button>
+    <button class="twr-btn" id="twrCancel" hidden>Cancel</button>
+    <select class="twr-sel" id="twrHist"><option value="">History · ${vers.length} version${vers.length===1?'':'s'}</option>
+      ${vers.map((v,i)=>`<option value="${i}">${twrEsc(v.label)} — ${new Date(v.ts).toLocaleString()}</option>`).join('')}</select>
+    <button class="twr-btn warn" id="twrFactory" title="Back to the built-in defaults">Reset to default</button>
+  </div>
+  <div class="twr-canvas"><div class="twr" id="twr">
+    <svg class="twr-svg" id="twrSvg" aria-hidden="true"></svg>
+    <div class="twr-band">
+      <div class="twr-side"><em>L1</em><b>Business lines</b><small>what the group sells</small></div>
+      <div class="twr-bl">${TWRD.bl.map((b,i)=>`<div class="twr-blc ${b.k} twr-node" data-node="bl:${b.k}">
+        <b data-path="bl.${i}.name">${twrEsc(b.name)}</b><small data-path="bl.${i}.sub">${twrEsc(b.sub)}</small></div>`).join('')}</div>
+    </div>
+    <div class="twr-join"><span>RUNS ON</span><i></i></div>
+    <div class="twr-band">
+      <div class="twr-side"><em>L2</em><b>Workflows</b><small>end-to-end blocks per line</small></div>
+      <div class="twr-wf">${TWRD.bl.map((b,i)=>`<div class="twr-wfc ${b.k} twr-node" data-node="wf:${b.k}"><i>${twrEsc(b.name).toUpperCase()}</i>
+        <span class="wf-chain">${b.wf.map((x,j)=>`<span data-path="bl.${i}.wf.${j}">${twrEsc(x)}<i class="twr-del" data-del="bl.${i}.wf.${j}">×</i></span>`).join('<i>→</i>')}</span>
+        <button class="twr-add" data-add="wf:${i}">+ step</button></div>`).join('')}</div>
+    </div>
+    <div class="twr-join"><span>STAFFED BY</span><i></i></div>
+    <div class="twr-band">
+      <div class="twr-side"><em>L3</em><b>Teams</b><small>shared infrastructure — one team serves many lines</small></div>
+      <div>
+        <div class="twr-teams">${TWRD.teams.map((t,i)=>`<div class="lego twr-tm twr-node" data-node="tm:${t.k}"><b>${icon(t.ic)}<span data-path="teams.${i}.n">${twrEsc(t.n)}</span></b>
+          <span class="twr-dots">${t.bls.map(k=>`<u class="${k}">${k.toUpperCase()}</u>`).join('')}</span></div>`).join('')}</div>
+        <div class="twr-leg"><i><u class="rc">RC</u>AlphaX Re Capital</i><i><u class="sfh">SFH</u>AL Homes · SFH</i><i><u class="com">COM</u>AL Homes · Community</i><i><u class="flip">FLIP</u>Alera</i></div>
+      </div>
+    </div>
+    <div class="twr-join"><span>POWERED BY</span><i></i></div>
+    <div class="twr-band">
+      <div class="twr-side"><em>L4</em><b>AI agents</b><small>the full bench from the AI Native page</small><br><a class="card-go" href="#/ai" style="padding-top:8px;display:inline-block">AI Native page →</a></div>
+      <div>
+        <div class="twr-ag-lab">GENERAL AGENTS — ONE BLOCK, MANY TEAMS</div>
+        <div class="twr-gen">${TWRD.gen.map((a,i)=>twrAgCard(a,'g',`gen.${i}`,`<small>Supports: ${a.teams.map(tmName).join(' · ')}</small>`)).join('')}
+          <button class="twr-add card" data-add="gen">+ general agent</button></div>
+        <div class="twr-ag-lab v">VERTICAL AGENTS — DOMAIN-SPECIFIC, GROUPED BY TEAM</div>
+        <div class="twr-vwrap">${TWRD.vert.map((g,gi)=>`<div class="twr-vgrp"><b>${twrEsc(tmName(g.t))}</b>
+          ${g.list.map((a,ai)=>twrAgCard(a,'v',`vert.${gi}.list.${ai}`)).join('')}
+          <button class="twr-add" data-add="vert:${gi}">+ agent</button></div>`).join('')}</div>
+      </div>
+    </div>
+    <div class="twr-join"><span>READS &amp; WRITES</span><i></i></div>
+    <div class="twr-band">
+      <div class="twr-side"><em>L5</em><b>Data</b><small>what the agents collect, store and act on — grouped by data type; tags trace to the teams that read &amp; write it</small></div>
+      <div class="twr-data">${TWRD.data.map((d,i)=>`<div class="twr-db twr-node" data-node="db:${d.k}"><b>${icon(d.ic||'database')}<span data-path="data.${i}.n">${twrEsc(d.n)}</span></b>
+        <div>${d.items.map((x,j)=>`<em data-path="data.${i}.items.${j}">${twrEsc(x)}<i class="twr-del" data-del="data.${i}.items.${j}">×</i></em>`).join('')}</div>
+        <button class="twr-add" data-add="data:${i}">+ item</button></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="twr-hint">Click a business line, team, agent or data block — its whole support stack lights up and connects. ✎ Edit layers → change any text, add / delete blocks → Save version. Versions live in this browser.</div>
+  </div></div></div>`;
+}
+function twrGet(path){let o=TWRD;for(const k of path.split('.'))o=o[k];return o;}
+function twrSet(path,val){const ps=path.split('.'),last=ps.pop();let o=TWRD;for(const k of ps)o=o[k];o[last]=val;}
+function twrSyncDom(){
+  document.querySelectorAll('#twrSec [data-path]').forEach(el=>{
+    const v=el.childNodes.length?[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(''):el.textContent;
+    twrSet(el.dataset.path,(v||el.textContent||'').replace(/×$/,'').trim());
+  });
+}
+function twrRefresh(){
+  const y=window.scrollY;
+  const sec=document.getElementById('twrSec');
+  if(!sec)return;
+  sec.outerHTML=towerHTML();
+  wireTower();
+  if(twrEditMode)twrEnterEdit();
+  window.scrollTo(0,y);
+}
+function twrEnterEdit(){
+  twrEditMode=true;
+  const sec=document.getElementById('twrSec');
+  sec.classList.add('twr-editing');
+  sec.querySelectorAll('[data-path]').forEach(el=>el.setAttribute('contenteditable','true'));
+  document.getElementById('twrEdit').hidden=true;
+  document.getElementById('twrSave').hidden=false;
+  document.getElementById('twrCancel').hidden=false;
+}
+function twrExitEdit(){
+  twrEditMode=false;
+  const sec=document.getElementById('twrSec');
+  sec.classList.remove('twr-editing');
+  sec.querySelectorAll('[data-path]').forEach(el=>el.removeAttribute('contenteditable'));
+  document.getElementById('twrEdit').hidden=false;
+  document.getElementById('twrSave').hidden=true;
+  document.getElementById('twrCancel').hidden=true;
+}
+function wireTower(){
+  const twr=document.getElementById('twr'), svg=document.getElementById('twrSvg'), sec=document.getElementById('twrSec');
+  if(!twr||!svg)return;
+  const agTeams={};
+  TWRD.gen.forEach(a=>agTeams[a.id]=a.teams);
+  TWRD.vert.forEach(g=>g.list.forEach(a=>agTeams[a.id]=[g.t]));
+  const dbTeams={};
+  TWRD.data.forEach(d=>dbTeams[d.k]=d.teams||[]);
+  const teamBls={};
+  TWRD.teams.forEach(t=>teamBls[t.k]=t.bls);
+  const nodes=[...twr.querySelectorAll('[data-node]')];
+  const byKey={};
+  nodes.forEach(n=>byKey[n.dataset.node]=n);
+  let sel=null;
+  function rel(key){
+    const [type,k]=key.split(':');
+    const lit=new Set([key]), lines=[];
+    const link=t=>{lit.add(t);lines.push(t);};
+    if(type==='bl'){
+      link('wf:'+k);
+      const lt=TWRD.teams.filter(t=>t.bls.includes(k)).map(t=>t.k);
+      lt.forEach(t=>link('tm:'+t));
+      Object.entries(agTeams).forEach(([id,ts])=>{if(ts.some(x=>lt.includes(x)))lit.add('ag:'+id);});
+      Object.entries(dbTeams).forEach(([id,ts])=>{if(ts.some(x=>lt.includes(x)))lit.add('db:'+id);});
+    }else if(type==='wf'){
+      link('bl:'+k);
+      TWRD.teams.filter(t=>t.bls.includes(k)).forEach(t=>lit.add('tm:'+t.k));
+    }else if(type==='tm'){
+      (teamBls[k]||[]).forEach(b=>{link('bl:'+b);lit.add('wf:'+b);});
+      Object.entries(agTeams).forEach(([id,ts])=>{if(ts.includes(k))link('ag:'+id);});
+      Object.entries(dbTeams).forEach(([id,ts])=>{if(ts.includes(k))link('db:'+id);});
+    }else if(type==='ag'){
+      (agTeams[k]||[]).forEach(t=>{link('tm:'+t);(teamBls[t]||[]).forEach(b=>{lit.add('bl:'+b);lit.add('wf:'+b);});});
+    }else if(type==='db'){
+      (dbTeams[k]||[]).forEach(t=>{link('tm:'+t);(teamBls[t]||[]).forEach(b=>lit.add('bl:'+b));});
+    }
+    return {lit,lines};
+  }
+  function draw(key,lines){
+    const R=twr.getBoundingClientRect();
+    svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
+    const a=byKey[key].getBoundingClientRect();
+    let html='';
+    lines.forEach(t=>{
+      const el=byKey[t]; if(!el)return;
+      const b=el.getBoundingClientRect();
+      const down=b.top>a.top;
+      const x1=a.left-R.left+a.width/2, y1=(down?a.bottom:a.top)-R.top;
+      const x2=b.left-R.left+b.width/2, y2=(down?b.top:b.bottom)-R.top;
+      const dy=Math.max(24,Math.abs(y2-y1)*.4)*(down?1:-1);
+      html+=`<path d="M${x1},${y1} C${x1},${y1+dy} ${x2},${y2-dy} ${x2},${y2}" fill="none" stroke="rgba(0,67,84,.5)" stroke-width="1.5"/>`;
+      html+=`<circle cx="${x2}" cy="${y2}" r="3" fill="#0b5d74"/>`;
+    });
+    svg.innerHTML=html;
+  }
+  function apply(key){
+    sel=key;
+    if(!key){twr.classList.remove('hasSel');nodes.forEach(n=>n.classList.remove('lit','selN'));svg.innerHTML='';return;}
+    const {lit,lines}=rel(key);
+    twr.classList.add('hasSel');
+    nodes.forEach(n=>{n.classList.toggle('lit',lit.has(n.dataset.node));n.classList.toggle('selN',n.dataset.node===key);});
+    draw(key,lines);
+  }
+  nodes.forEach(n=>n.addEventListener('click',e=>{
+    if(twrEditMode)return;
+    e.preventDefault();
+    apply(sel===n.dataset.node?null:n.dataset.node);
+  }));
+  window.addEventListener('resize',()=>{if(sel)apply(sel);});
+  /* toolbar + edit actions */
+  const $=id=>document.getElementById(id);
+  $('twrEdit').onclick=()=>twrEnterEdit();
+  $('twrCancel').onclick=()=>{TWRD=twrLoad();twrEditMode=false;twrRefresh();};
+  $('twrSave').onclick=()=>{
+    twrSyncDom();
+    const label=prompt('Version note (what changed?)','edit')||'edit';
+    const vers=twrVersions();
+    vers.unshift({ts:Date.now(),label,data:twrCopy(TWRD)});
+    twrSaveVersions(vers);
+    twrPersist();
+    twrEditMode=false;
+    twrRefresh();
+  };
+  $('twrHist').onchange=e=>{
+    const i=e.target.value; if(i==='')return;
+    const v=twrVersions()[+i];
+    if(v&&confirm(`Restore version "${v.label}" (${new Date(v.ts).toLocaleString()})? Current unsaved edits are replaced.`)){
+      TWRD=twrCopy(v.data); twrPersist(); twrEditMode=false; twrRefresh();
+    } else e.target.value='';
+  };
+  $('twrFactory').onclick=()=>{
+    if(confirm('Reset the five layers to the built-in defaults? Saved versions stay in History.')){
+      TWRD=twrCopy(TWR_FACTORY); twrPersist(); twrEditMode=false; twrRefresh();
+    }
+  };
+  sec.addEventListener('click',e=>{
+    if(!twrEditMode)return;
+    const del=e.target.closest('.twr-del');
+    if(del){
+      twrSyncDom();
+      const ps=del.dataset.del.split('.'), idx=+ps.pop(); let o=TWRD; for(const k of ps)o=o[k];
+      o.splice(idx,1); twrRefresh(); return;
+    }
+    const add=e.target.closest('.twr-add');
+    if(add){
+      twrSyncDom();
+      const [kind,i]=add.dataset.add.split(':');
+      if(kind==='wf')TWRD.bl[+i].wf.push('New step');
+      else if(kind==='data')TWRD.data[+i].items.push('New data class');
+      else if(kind==='gen')TWRD.gen.push({id:twrUid(),n:'New General Agent',teams:['pm'],p:'What it does.',io:'input → output'});
+      else if(kind==='vert')TWRD.vert[+i].list.push({id:twrUid(),n:'New Agent',p:'What it does.',io:'input → output'});
+      twrRefresh(); return;
+    }
+  });
+}
+function wireHome(){wireTower();}
 function homeView(){
+  const teamRow=(label,arr)=>`<span class="wf"><span class="mm-label">${label}</span><span class="team-row">${arr.map(t=>`<span>${t}</span>`).join('')}</span></span>`;
+  const wfRow=(wf,loop,lab)=>`<span class="wf"><span class="mm-label">Workflow</span><span class="wf-wrap"><span class="wf-inner"><span class="wf-chain">${wf.map(x=>`<span>${x}</span>`).join('<i>→</i>')}</span>${loop?`<span class="wf-loop" aria-hidden="true"><i></i></span>`:''}</span>${loop?`<em class="wf-loop-lab">${lab||'SALE → BACK TO ACQUISITION · CAPITAL RECYCLES ↺'}</em>`:''}</span></span>`;
   return `
   <div class="section rise"><div class="umbrella-wrap">
     ${umbrellaSVG()}
-    <div class="org-label" style="margin-top:0">Heavy Asset<small>loans · property on book · holding costs</small></div>
+    <a class="org-card parent" href="#/assets">
+      <span class="chip-row"><span class="org-chip">Parent company</span><span class="org-chip mdl">Capital &amp; shared services</span></span>
+      <span class="org-name">AlphaX Re Capital</span>
+      <span class="org-intro">Raises the capital, owns every subsidiary, and runs the shared departments the whole group leans on.</span>
+      ${wfRow(['Fund raise','Allocate to business lines'],true,'RETURNS FLOW BACK TO FUND — REDEPLOYED ↺')}
+      ${teamRow('Departments',['Investment','Fund','Legal','Accounting','Loan','HR'])}
+      <span class="card-go">Asset &amp; equity book →</span>
+    </a>
+    <div class="org-label" style="margin-top:26px">Heavy Asset<small>loans · property on book · holding costs</small></div>
     <div class="org-row org-heavy">
-      ${HEAVY.map(c=>`<div class="org-card heavy ${c.key==='al'?'has-sub':''}">
+      ${HEAVY.map(c=>`<a class="org-card heavy ${c.key==='al'?'has-sub':''}" href="${c.href}">
         <span class="chip-row"><span class="org-chip">${c.chip}</span><span class="org-chip mdl">${c.model}</span></span>
         <span class="org-name">${c.name}</span>
-        <span class="org-tag">${c.tag}</span>
         <span class="org-intro">${c.intro}</span>
-        <span class="wf"><span class="mm-label">Workflow</span><span class="wf-chain">${c.wf.map(s=>`<span>${s}</span>`).join('<i>→</i>')}</span></span>
-        ${c.key==='al'?'':c.lines.map(l=>pfBadge(l.shape,`${l.name} · ${l.note.replace('portfolio · ','')}`)).join('')}
-        <span class="mm"><span class="mm-label">Money model</span>${c.mm}</span>
-        <span class="card-links"><a href="#/assets">Portfolio →</a><a href="#/money">Money flow →</a><a href="#/projects">Projects →</a></span>
-      </div>`).join('')}
+        ${wfRow(c.wf,c.loop)}
+        ${teamRow('Teams',c.team)}
+        <span class="card-go">${c.go} →</span>
+      </a>`).join('')}
     </div>
     <div class="org-sub">
       <div class="org-subwrap">
-        ${HEAVY[0].lines.map(l=>`<div class="org-card sub">
+        ${HEAVY[0].lines.map(l=>`<a class="org-card sub" href="#/projects/al">
           <span class="org-name sm">${l.name}</span>
           <span class="org-tag">${l.sub}</span>
           ${pfBadge(l.shape,l.note)}
-        </div>`).join('')}
+          <span class="card-go sm">AL Homes projects →</span>
+        </a>`).join('')}
       </div>
       <div></div><div></div>
     </div>
     <div class="org-label" style="margin-top:30px">Services<small>self-funded · own P&amp;L · no group capital tied up</small></div>
     <div class="org-row org-svc">
-      ${SERVICES.map(c=>`<div class="org-card svc">
+      ${SERVICES.map(c=>`<a class="org-card svc" href="#/money">
         <span class="chip-row"><span class="org-chip">${c.chip}</span></span>
         <span class="org-name">${c.name}</span>
-        <span class="org-tag">${c.tag}</span>
         <span class="org-intro">${c.intro}</span>
-        <span class="wf"><span class="mm-label">Workflow</span><span class="wf-chain">${c.wf.map(s=>`<span>${s}</span>`).join('<i>→</i>')}</span></span>
-        <span class="mm"><span class="mm-label">Money model</span>Self-funded · own P&amp;L — surplus reports up</span>
-        <span class="card-links"><a href="#/money">Money loop →</a><a href="#/people">Network →</a></span>
-      </div>`).join('')}
+        ${wfRow(c.wf)}
+        ${teamRow('Team',c.team)}
+      </a>`).join('')}
     </div>
   </div></div>
+  ${towerHTML()}
   <div class="page-head rise-2" style="margin:34px 0 16px;text-align:center">
     <div class="eyebrow">Track the business from four angles</div>
     <h1 style="font-size:clamp(22px,2.6vw,30px)">Pick an angle to go one layer deeper</h1>
@@ -2067,40 +2518,52 @@ function assetsView(){
     <div class="tfa-l"><i class="a"></i><em>Actual</em><span>${c}</span></div>
   </div>`;
   return `
-  ${pageHead('Angle 02 · Assets','The asset management framework','One record per property · six categories · a fixed rhythm · a playbook per type — and the equity layer on top.')}
+  ${pageHead('Angle 02 · Assets','The asset management framework','AlphaX Re Capital and its six departments run this page — one record per property, a fixed rhythm, a playbook per type, and the equity layer on top.')}
 
-  <div class="section rise"><div class="section-head"><h2>1 · What an asset record manages</h2><span class="pill">SIX CATEGORIES · ONE RECORD PER PROPERTY</span></div>
+  <div class="section rise"><div class="section-head"><h2>1 · The departments — AlphaX Re Capital</h2><span class="pill violet">PARENT COMPANY · INVESTMENT · FUND · LEGAL · ACCOUNTING · LOAN · HR</span></div>
+  <div class="section-body"><div class="dept-grid">
+    ${[
+     ['monitoring','Investment','Allocates capital across the business lines and owns returns — pro forma to distribution.','Strategy · Leverage · Exit'],
+     ['savings','Fund','Raises and administers investor capital — onboarding, capital calls, reporting, distributions.','Equity layer'],
+     ['gavel','Legal','Entity formation, title and vesting, contracts, insurance and compliance.','Legal category · Equity layer'],
+     ['calculate','Accounting','Books every dollar — actuals, reconciliation, tax and K-1s.','Leverage · Equity layer'],
+     ['account_balance','Loan','Sources and services all debt — draws, refis and the lender desk.','General Info · Leverage'],
+     ['diversity_3','HR','Hires and staffs every team and entity — org, comp and payroll allocated to projects.','The people behind every section']
+    ].map(d=>`<div class="dept-c">${icon(d[0])}<b>${d[1]}</b><p>${d[2]}</p><small>${d[3]}</small></div>`).join('')}
+  </div></div></div>
+
+  <div class="section rise"><div class="section-head"><h2>2 · What an asset record manages</h2><span class="pill">SIX CATEGORIES · ONE RECORD PER PROPERTY</span></div>
   <div class="section-body">
     <div class="fxmap neutral">
       <svg class="fx-wires" id="assetWires" aria-hidden="true"></svg>
       <div class="fx-grid">
       <div class="fx-col left">
-        ${spoke('description','General Info','TC / Loan PM',['Address · APN','City · zoning','Type · units · sqft','Holding entity'])}
-        ${spoke('gavel','Legal','TC PM + Counsel',['Title & vesting','Insurance','HOA / CC&Rs','Permit status · litigation'])}
-        ${spoke('account_balance','Loan & Leverage','Investment & Acct',['Lender · principal · rate','Maturity · refi window','LTV / DSCR · covenants','Draws · guarantees'])}
+        ${spoke('description','General Info','Loan Dept',['Address · APN','City · zoning','Type · units · sqft','Holding entity'])}
+        ${spoke('gavel','Legal','Legal Dept',['Title & vesting','Insurance','HOA / CC&Rs','Permit status · litigation'])}
+        ${spoke('account_balance','Loan & Leverage','Loan + Accounting',['Lender · principal · rate','Maturity · refi window','LTV / DSCR · covenants','Draws · guarantees'])}
       </div>
       <div class="fx-center"><div class="fx-node-main neutral"><b>Asset Record</b><small>ONE PER PROPERTY · HIGH LEVEL ONLY</small></div></div>
       <div class="fx-col right">
-        ${spoke('flag','Develop Strategy','Leadership + Investment',['Rental · flip · new build','Community · SB9 · ADU','Business plan & phasing','Stage gates'])}
-        ${spoke('manage_accounts','Operations & Timeline','Operations / PM',['Occupancy · leases','Maintenance · warranty','Stage · next milestone','Exit window'])}
+        ${spoke('flag','Develop Strategy','Investment + Fund',['Rental · flip · new build','Community · SB9 · ADU','Business plan & phasing','Stage gates'])}
+        ${spoke('manage_accounts','Operations & Timeline','Ops PM · HR-staffed',['Occupancy · leases','Maintenance · warranty','Stage · next milestone','Exit window'])}
         ${spoke('sell','Exit','Sales + Investment',['Target / forecast / actual','Comps refresh','Sell · refi · hold call','Proceeds & return capture'])}
       </div>
     </div></div>
   </div></div>
 
-  <div class="section rise"><div class="section-head"><h2>2 · The discipline — who · when · how</h2><span class="pill green">ONE RHYTHM</span></div>
+  <div class="section rise"><div class="section-head"><h2>3 · The discipline — who · when · how</h2><span class="pill green">ONE RHYTHM</span></div>
   <div class="section-body">
     <div class="dd-grid">
-      ${dd('g1','description','General Info','TC / Loan PM','Once at acquisition · edit on change','Asset form + doc vault','Identity & reporting basis for everything else')}
-      ${dd('g2','gavel','Legal','TC PM + Counsel','At acquisition · annual · on event','Checklist · doc vault · red flags','Protect title, surface risk early')}
-      ${dd('g3','account_balance','Loan & Leverage','Investment & Accounting','Monthly · refi / maturity windows','DSCR / LTV dashboard · maturity calendar','Debt is the biggest cost and the biggest risk')}
-      ${dd('g4','flag','Develop Strategy','Leadership + Investment','At underwriting · quarterly · stage gates','Strategy tag · plan memo · stage gates','Strategy decides the cash shape')}
-      ${dd('g5','manage_accounts','Operations & Timeline','Operations / PM','Monthly rhythm','Rent roll · occupancy · milestone view','NOI, condition and momentum')}
+      ${dd('g1','description','General Info','Loan Dept','Once at acquisition · edit on change','Asset form + doc vault','Identity & reporting basis for everything else')}
+      ${dd('g2','gavel','Legal','Legal Dept','At acquisition · annual · on event','Checklist · doc vault · red flags','Protect title, surface risk early')}
+      ${dd('g3','account_balance','Loan & Leverage','Loan + Accounting','Monthly · refi / maturity windows','DSCR / LTV dashboard · maturity calendar','Debt is the biggest cost and the biggest risk')}
+      ${dd('g4','flag','Develop Strategy','Investment + Fund','At underwriting · quarterly · stage gates','Strategy tag · plan memo · stage gates','Strategy decides the cash shape')}
+      ${dd('g5','manage_accounts','Operations & Timeline','Ops PM · HR-staffed','Monthly rhythm','Rent roll · occupancy · milestone view','NOI, condition and momentum')}
       ${dd('g6','sell','Exit','Sales + Investment','Target from day 1 · quarterly · exit window','Target / Forecast / Actual · comps','Value is only realised at exit')}
     </div>
   </div></div>
 
-  <div class="section rise"><div class="section-head"><h2>3 · Strategy playbooks — what each type adds</h2><span class="pill amber">SAME RECORD · EXTRA FIELDS</span></div>
+  <div class="section rise"><div class="section-head"><h2>4 · Strategy playbooks — what each type adds</h2><span class="pill amber">SAME RECORD · EXTRA FIELDS</span></div>
   <div class="section-body">
     <div class="am-plays four">
       ${mini('Rental','Asky',['Acquire','Make-ready','Lease-up','Operate','Hold / Refi'],['Occupancy','NOI','Delinquency','DSCR'])}
@@ -2111,7 +2574,7 @@ function assetsView(){
     <div class="cf-note" style="margin-top:12px"><b>Strategy tags</b> — SB9 lot split · ADU add · Condo map · Phased delivery · Refi &amp; hold. Retag an asset to switch playbook without leaving the system.</div>
   </div></div>
 
-  <div class="section rise"><div class="section-head"><h2>4 · Example — one asset through the framework</h2><span class="pill">SAMPLE DATA</span></div>
+  <div class="section rise"><div class="section-head"><h2>5 · Example — one asset through the framework</h2><span class="pill">SAMPLE DATA</span></div>
   <div class="section-body">
     <div class="ex-head">
       ${icon('holiday_village')}
@@ -2134,7 +2597,7 @@ function assetsView(){
     </div>
   </div></div>
 
-  <div class="section rise"><div class="section-head"><h2>5 · The equity layer — managing the subsidiaries themselves</h2><span class="pill violet">TOP OF THE STACK</span></div>
+  <div class="section rise"><div class="section-head"><h2>6 · The equity layer — managing the subsidiaries themselves</h2><span class="pill violet">TOP OF THE STACK</span></div>
   <div class="section-body">
     <div class="eq-flow">
       <div class="eq-node us"><b>AlphaX Re Capital</b><small>Parent — owns equity, allocates capital</small></div>
@@ -2144,7 +2607,7 @@ function assetsView(){
       <div class="eq-node"><b>Operating Asset</b><small>The property — managed by sections 1–4</small></div>
     </div>
     <div class="eq-wwwh">
-      <div class="eq-card"><b>WHO</b><p>Investment &amp; Accounting maintains · counsel reviews · leadership approves changes.</p></div>
+      <div class="eq-card"><b>WHO</b><p>Investment &amp; Accounting maintains · Legal reviews · leadership approves changes · HR staffs every entity — hiring, comp and payroll allocation.</p></div>
       <div class="eq-card"><b>WHEN</b><p>At entity formation · at every capital event — contribution, distribution, member loan, guarantee · annual tax / K-1 cycle.</p></div>
       <div class="eq-card"><b>WHAT</b><p>Cap table &amp; ownership % · capital accounts · inter-company loans · guarantees · distributions · filings.</p></div>
       <div class="eq-card"><b>HOW</b><p>Entity registry linked to its assets · capital-event log · annual compliance checklist.</p></div>
@@ -2193,8 +2656,8 @@ function wireAssets(){
 /* =============== projects =============== */
 const ORBIT=[
  {icon:'travel_explore', t:'Acquisition', o:'Acquisition PM', g:'Finds the deal — hands diligence and the signed contract to TC & Loan.'},
- {icon:'account_balance', t:'TC & Loan', o:'TC / Loan PM', g:'Closes escrow and funding — hands a capitalized site to Development.'},
- {icon:'apartment', t:'Development', o:'Development PM', g:'Clears entitlement and pre-construction — sets Design & Permitting up to run.'},
+ {icon:'account_balance', t:'TC & Loan', o:'TC / Loan PM', g:'Closes escrow and funding — hands a capitalized site to Forward Planning.'},
+ {icon:'apartment', t:'Forward Planning', o:'Forward Planning PM', g:'Clears entitlement and pre-construction — sets Design & Permitting up to run.'},
  {icon:'architecture', t:'Design & Permitting', o:'Permit PM', g:'Delivers approved plans and permits to Construction.'},
  {icon:'construction', t:'Construction', o:'Construction PM', g:'Builds and passes inspection — hands finished homes to Sales.'},
  {icon:'sell', t:'Marketing & Sales', o:'Sales PM', g:'Brings buyers and closes — hands proceeds to Investment.'},
@@ -2222,7 +2685,7 @@ const PM_PAGES={
     PMP('al-sfh-1pager','AL Homes SFH 1 Pager','miles','All SFH projects × every team’s milestones — civil, demo, permit, build, exit — with live status, so up- and downstream teams align at a glance.','Dept PMs · own columns','Team Leads','Everyone + C-level','',0,'al'),
     PMP('al-community-1pager','AL Homes Community 1 Pager','miles','All community projects × every milestone — transaction, entitlement, build, sale — live status for cross-team alignment.','Dept PMs · own columns','Team Leads','Everyone + C-level','',0,'al'),
     PMP('alera-flip-1pager','Alera Flip 1 Pager','miles','All flips × every milestone — acquisition, renovation, resale — live status for cross-team alignment.','Dept PMs · own columns','Team Leads','Everyone + C-level','',0,'alera')],
- 3:[PMP('development','Development','board',TEAM_IDEA,'Team PM','Team Lead','Team + Leads','Arch · Permit · Interior · Landscape · Utility · Civil'),
+ 3:[PMP('development','Forward Planning','board',TEAM_IDEA,'Team PM','Team Lead','Team + Leads','Arch · Permit · Interior · Landscape · Utility · Civil'),
     PMP('design','Design','board',TEAM_IDEA,'Team PM','Team Lead','Team + Leads','Arch · Permit · Interior · Landscape · Utility · Civil'),
     PMP('construction','Construction','board',TEAM_IDEA,'Team PM','Team Lead','Team + Leads'),
     PMP('sales','Sales','board',TEAM_IDEA,'Team PM','Team Lead','Team + Leads'),
@@ -2370,7 +2833,7 @@ let flowTimer=null;
 function wireProjects(){
   const bindGuide=b=>b.onclick=()=>{location.hash='#/pm/'+b.dataset.guide;};
   document.querySelectorAll('[data-guide]').forEach(bindGuide);
-  document.querySelectorAll('.co-tab').forEach(t=>t.onclick=()=>{window.__pmco=t.dataset.co;render();});
+  document.querySelectorAll('.co-tab[data-co]').forEach(t=>t.onclick=()=>{window.__pmco=t.dataset.co;location.hash='#/projects/'+t.dataset.co;});
   function selectLayer(k){
     window.__pmlayer=k;
     document.querySelectorAll('.pyr2 .pyr-band').forEach((b,i)=>b.classList.toggle('sel',i===k-1));
@@ -2961,7 +3424,7 @@ function aiTlHTML(){
     <div class="cmp-col">${cmpHeadNew()}${nw}</div>
   </div>`;
 }
-/* --- Development: old approval tree vs new tracked-pipeline architecture --- */
+/* --- Forward Planning: old approval tree vs new tracked-pipeline architecture --- */
 const DEV_OLD=[
  {t:'Acquisition & Due Diligence', items:['Remove Contingency','Close Escrow']},
  {t:'Entitlement', items:['SB330 Preliminary Application','Submit Formal Planning Package','Environmental Clearance','Tentative Map (TMap) Approval','Site Development Permit (SDP) Approval','Entitlement Approval']},
@@ -2973,7 +3436,7 @@ const DEV_OLD=[
 function aiDevHTML(){
   const old=`<div class="aiold">
     <div class="cold">
-      <div class="cold-root">Development</div>
+      <div class="cold-root">Forward Planning</div>
       <div class="cold-fan"></div>
       <div class="cold-grid">
         ${DEV_OLD.map(c=>`<div class="cold-c"><b>${c.t}</b>
@@ -3138,8 +3601,8 @@ function aiDpHTML(){
 /* --- shared Permit Ops platform: system design canvas --- */
 function dpSoftwareHTML(team){
   const sub = team==='dev'
-    ? 'the same platform both teams run on — Development tracks its 25 approvals here'
-    : 'design tools → package prep → tracker → city loop · shared with Development';
+    ? 'the same platform both teams run on — Forward Planning tracks its 25 approvals here'
+    : 'design tools → package prep → tracker → city loop · shared with Forward Planning';
   return `<div class="sd">
     ${sdHead('System design — Permit Ops platform',sub)}
     <div class="sd-grid">
@@ -3375,7 +3838,7 @@ const PLATFORMS=[
    ['Revit','Building information modeling software used for architectural design and construction documentation.'],
    ['AutoCAD','Computer-aided design software used to create and edit technical drawings.'],
    ['Bluebeam','PDF markup, plan review, measurement, and construction document collaboration software.']]},
- {team:'Development', ic:'apartment', apps:[
+ {team:'Forward Planning', ic:'apartment', apps:[
    ['Bluebeam','Used to review, mark up, compare, and coordinate development and construction documents.']]},
  {team:'Accounting', ic:'monitoring', apps:[
    ['Ramp','Corporate card, expense management, bill payment, and spend-control platform.'],
@@ -3436,7 +3899,7 @@ const TK_TEAMS=[
     'Normalize quotes into comparable terms',
     'Match scoring against the project pro forma',
     'Ranked shortlist for the DECIDE gate']}]},
- {team:'Development', ic:'apartment', svcs:[
+ {team:'Forward Planning', ic:'apartment', svcs:[
   {id:'dev-tracker', n:'Approval Pipeline Tracker', d:'All 25 approvals — entitlement, permit, utility, DRE — on one board.', t:[
     'One record per approval with planned vs actual submittal dates',
     'City review clock + resubmit deadline alerts',
@@ -3457,7 +3920,7 @@ const TK_TEAMS=[
     'City submittal checklist completeness gate',
     'Code compliance pre-check before submittal',
     'Version-stamped package archive']},
-  {id:'dp-tracker', n:'Permit Pipeline Tracker + City Watcher', d:'One record per application — the shared board with Development.', t:[
+  {id:'dp-tracker', n:'Permit Pipeline Tracker + City Watcher', d:'One record per application — the shared board with Forward Planning.', t:[
     'Application record — planned vs actual per stage',
     'City review clock + resubmit deadlines with alerts',
     'City Portal Watcher — poll portals & inbox, log every change',
@@ -3633,7 +4096,7 @@ const SYSD_L=[
   lab:'won deal opens a project', dir:'in'},
  {ic:'account_balance', t:'TC & Loan', sys:['Document Collection Agent','Doc Vault','Loan Quote & Match'],
   lab:'contract · escrow · loan status', dir:'in'},
- {ic:'apartment', t:'Development · Design & Permitting', sys:['Entitlement Agent Suite','Permit Agent Suite'],
+ {ic:'apartment', t:'Forward Planning · Design & Permitting', sys:['Entitlement Agent Suite','Permit Agent Suite'],
   lab:'entitlement & permit milestones', dir:'in'}
 ];
 const SYSD_R=[
@@ -3730,7 +4193,7 @@ function wireAI(){
 /* =============== router =============== */
 const content=document.getElementById('content');
 const ROUTES={
-  home:{render:homeView, wire:null},
+  home:{render:homeView, wire:wireHome},
   money:{render:moneyView, wire:null},
   assets:{render:assetsView, wire:wireAssets},
   projects:{render:projectsView, wire:wireProjects},
@@ -3739,7 +4202,8 @@ const ROUTES={
 };
 function currentRoute(){
   const h=location.hash.replace(/^#\/?/,'').split('#')[0];
-  return ROUTES[h]?h:'home';
+  const base=h.split('/')[0];
+  return ROUTES[base]?base:'home';
 }
 function render(){
   if(flowTimer){clearInterval(flowTimer);flowTimer=null;}
@@ -3752,6 +4216,8 @@ function render(){
     return;
   }
   const key=currentRoute();
+  const seg=h.split('/');
+  if(key==='projects'&&seg[1])window.__pmco=(seg[1]==='alera'?'alera':'al');
   content.innerHTML=ROUTES[key].render();
   if(ROUTES[key].wire)ROUTES[key].wire();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===key));
