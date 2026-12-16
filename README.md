@@ -7,6 +7,9 @@ Welcome to the Real Estate Analysis dashboards and reports. Below are the availa
 ### 📊 Main Dashboard
 - [**TJ Homes Dashboard v2**](https://yuzhu9387.github.io/Real-Estate-Analysis/TJ_Homes_Dashboard_v2.html) - Main real estate analysis dashboard
 
+### 🧭 Plans & Retrospectives
+- [**2026 Retrospective**](https://yuzhu9387.github.io/Real-Estate-Analysis/2026-retrospective.html) - AlphaX 2026 annual review and 2027 plan, in 中文 and English (password required)
+
 ### 📋 Reports
 - [**AED Project Timeline Report**](https://yuzhu9387.github.io/Real-Estate-Analysis/AED_Project_Timeline_Report.html) - Project timeline and milestone tracking
 
